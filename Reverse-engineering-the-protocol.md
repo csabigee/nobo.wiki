@@ -1,6 +1,4 @@
-# Welcome to the nobo wiki!
-
-## Reverse engineering the protocol between the thermostat and heater
+# Reverse engineering the protocol between the thermostat and heater
 * thermostat: NCU-2te
 * heater: Nobo Fjord NFK4N-20 2000W
 
