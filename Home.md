@@ -21,5 +21,61 @@ The NCU is always the master. There is only one master on the bus. There are two
   * address 0x01
   * I identified 3 different commands:
     * **0x01: set target temperature**
-    * **0x03: read environmentz temperature**
+    * **0x03: read environment temperature**
     * **0x05: get heater state from the heater**
+
+
+## Get heater state, command 0x05
+![image](https://github.com/csabigee/nobo/assets/96885207/d1fe0f9c-8567-4a31-b4a8-edca4d16be01)
+
+With this command, we can get the status of the heater. The heater is either ON or OFF. I observed thet the heater is using PWM to adjust heating power. The period of the PWM is 100 seconds.
+| NCU  | Heater | |
+| ------------- | ------------- | ------------- |
+| start condition |   | |
+| Setup write to 0x01  | ACK  | |
+| CMD 0x05 | ACK  | |
+| repeated start condition | | |
+| Setup read from 0x01  | ACK  | |
+| NACK  | STATE  | 0x00 when the heater is OFF/not heating, and 0x01 when the heater is ON and heating |
+| stop condition  | | |
+
+## Read environment temperature, command 0x03
+![image](https://github.com/csabigee/nobo/assets/96885207/2aa3fc6a-56bd-42a8-9138-4190a4ca52a2)
+
+The heater has a temperature sensor inside, at the very bottom, farthest from the heater element.
+
+| NCU  | Heater | |
+| ------------- | ------------- | ------------- |
+| start condition |   | |
+| Setup write to 0x01  | ACK  | |
+| CMD 0x03 | ACK  | |
+| repeated start condition | | |
+| Setup read from 0x01  | ACK  | |
+| ACK  | B0  | temperature in milidegrees °C, LSB|
+| ACK  | B1  | temperature in milidegrees °C, MSB|
+| ACK  | B2  | seems to be always zero |
+| ACK  | B3  | seems to be always zero |
+| ACK  | B4  | ??? different every time, could be CRC|
+| NACK  | B5  |??? but I couldn't find what polynom |
+| stop condition  |   | |
+
+## Set target temperature, command 0x01
+![image](https://github.com/csabigee/nobo/assets/96885207/6193c848-a03c-41db-92bc-d774c2cf8e71)
+
+The heater is doing all the work to reach, and keep the target temperature. The NCU's job is to send the desired temperature.
+The heater is receiving the target temperature, valid from 7°C to 30°C.  Also there is an OFF option, where the heater is letting the temperature to drop below 7°C.
+| NCU  | Heater | |
+| ------------- | ------------- | ------------- |
+| start condition |   | |
+| Setup write to 0x01  | ACK  | |
+| CMD 0x01 | ACK  | |
+| B0 | ACK | 0x08 when the device is set to a temperature, 0x0B when it is set to OFF |
+| B1 | ACK | target temperature in milidegrees °C, LSB |
+| B2 | ACK | target temperature in milidegrees °C, MSB |
+| B3 | ACK | seems to be always zero |
+| B4 | ACK | increases by 84 with 1°C target increase |
+| B5 | ACK | decreases by 64 with 1°C target increase |
+| repeated start condition | | |
+| Setup read from 0x01  | ACK  | |
+| NACK  | STATUS  | 0x17 when setting is valid |
+| stop condition  |   | |
