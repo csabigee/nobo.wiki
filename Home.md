@@ -7,8 +7,8 @@
 I disassambled the unit and identified the ground, power lines, and it was easy to spot the SCL, SDA text overlays.
 <img height="400" src="https://github.com/csabigee/nobo/assets/96885207/61f5e8ad-8707-498e-b0ef-a67f6189c545">
 <img height="400" src="https://github.com/csabigee/nobo/assets/96885207/9cf6a62d-bbd6-40ea-b075-29d38d9b5482">
-<img height="300" src="https://github.com/csabigee/nobo/assets/96885207/2716f5c6-9e09-4bd9-8892-5e8298ae4c49">
-<img height="300" src="https://github.com/csabigee/nobo/assets/96885207/692376b3-cde2-4a84-b550-886e98952130">
+<img width="600" src="https://github.com/csabigee/nobo/assets/96885207/2716f5c6-9e09-4bd9-8892-5e8298ae4c49">
+<img width="600" src="https://github.com/csabigee/nobo/assets/96885207/692376b3-cde2-4a84-b550-886e98952130">
 
 The NCU and heater are communicating via I2C. I recorded the communication with Saleae logic analyzer.
 The NCU is always the master. There is only one master on the bus. There are two slave devices on the bus:
